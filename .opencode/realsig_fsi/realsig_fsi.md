@@ -6,6 +6,7 @@ Current architecture:
 - Ownership information is stored in a registry attached to TcGlobals.
 - The registry is later consumed by InnerLambdasToTopLevelFuncs during TLR/codegen.
 - Owner typars are currently matched using Name + Range.
+- TLR operates on an fclass, not an individual closure. env.reqdTypars is computed as the union of the requirements of the entire closure group (including the closure-fixpoint propagation performed by CloseReqdTypars), and packEnv creates a single shared environment for that group. By the time realsig filtering happens, we're no longer reasoning about one closure's typars, but about the typars required by the whole TLR environment.
 
 The suspect code is:
 
